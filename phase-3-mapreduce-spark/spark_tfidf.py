@@ -28,7 +28,12 @@ def term_freq(docs_rdd):
     """
     # TODO: flatMap each (doc_id, text) to ((term, doc_id), 1) pairs via tokenize(text),
     #       then reduceByKey to sum the counts.
-    raise NotImplementedError("Phase 3: implement term_freq()")
+    # 문서의 각 단어를 ((단어, 문서 ID), 1)로 펼친다.
+    term_pairs = docs_rdd.flatMap(
+        lambda doc: [((term, doc[0]), 1) for term in tokenize(doc[1])]
+    )
+    # 같은 문서에 등장한 같은 단어의 횟수를 합산한다.
+    return term_pairs.reduceByKey(lambda count1, count2: count1 + count2)
 
 
 def doc_freq(tf_rdd):
@@ -38,7 +43,10 @@ def doc_freq(tf_rdd):
     ``(term, 1)`` and sum per term.
     """
     # TODO: map each ((term, doc_id), tf) to (term, 1), then reduceByKey to get (term, df).
-    raise NotImplementedError("Phase 3: implement doc_freq()")
+    # TF 결과에는 (단어, 문서 ID)마다 항목이 하나씩 있다.
+    # 각 항목을 (단어, 1)로 바꾸어 해당 단어를 포함한 문서를 센다.
+    doc_pairs = tf_rdd.map(lambda item: (item[0][0], 1))
+    return doc_pairs.reduceByKey(lambda count1, count2: count1 + count2)
 
 
 def build_tfidf_rdd(docs_rdd, num_docs: int):
