@@ -1,0 +1,27 @@
+{
+  "phase": "4",
+  "chat_url": "https://chat-rgqcbjgc2q-uc.a.run.app",
+  "ui_url": "https://storage.googleapis.com/project-e5367152-a26b-4710-92a-eurecomgpt/index.html",
+  "before": {
+    "session_id": "grade-c7a9a6",
+    "chat_replies": 3,
+    "instance": "df0f8475",
+    "store": "memory",
+    "history_status": 200,
+    "message_count": 6
+  },
+  "sample": {
+    "question": "love and death",
+    "reply": " caition widock the after you;\nFor it, good him apper in that all but there,\nwor",
+    "retrieved": [
+      45,
+      26,
+      33
+    ]
+  },
+  "after": {
+    "instance": "18c81c8d",
+    "history_status": 404,
+    "message_count": 0
+  }
+}
