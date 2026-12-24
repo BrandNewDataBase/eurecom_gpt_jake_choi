@@ -80,7 +80,7 @@ What was it, what did the error say, and what did the agent propose? You granted
 done with it in that window that you would not have approved? (~70 words)
 
 <!--answer:iam_403-->
-The apply stopped with "403: Policy update access denied" because agent-operator did not have projectIamAdmin. I granted it myself at 17:55:30 UTC and removed it at 17:58:43 UTC, after the apply finished (3 min 13 s). Keeping it would let the agent widen its own access. The cost is that I must grant it again for the next apply that changes IAM. The agent asked me to grant it the role. Every apply in that window still needed my approval.
+The apply stopped with "403: Policy update access denied" because agent-operator did not have projectIamAdmin. I granted it myself at 17:55:30 UTC and removed it at 17:58:43 UTC, after the apply finished (3 min 13 s). Keeping it would let the agent widen its own access. The cost is that I must grant it again for the next apply that changes IAM. The agent asked me to grant it the role. Every apply in that window still needed my approval. At the end I revoked the two extra read roles I had given agent-operator, storage.legacyBucketReader on the artifacts bucket and artifactregistry.reader on the eurecomgpt repository.
 <!--/answer-->
 
 ---
