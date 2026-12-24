@@ -1,0 +1,39 @@
+{
+  "url": "https://chat-tf-rgqcbjgc2q-uc.a.run.app",
+  "service": "chat-tf",
+  "project": "project-e5367152-a26b-4710-92a",
+  "clients": 5,
+  "seconds": 300,
+  "window": {
+    "start": "2026-12-24T20:06:19.637233+00:00",
+    "end": "2026-12-24T20:11:44.654821+00:00"
+  },
+  "requests": 1030,
+  "errors": 1,
+  "error_rate": 0.001,
+  "throughput_rps": 3.2,
+  "latency_ms": {
+    "p50": 159.3,
+    "p95": 5659.3,
+    "p99": 46095.8,
+    "max": 64373.1
+  },
+  "by_endpoint": {
+    "health": {
+      "n": 492,
+      "p50_ms": 127.5,
+      "p99_ms": 1547.9
+    },
+    "history": {
+      "n": 491,
+      "p50_ms": 170.9,
+      "p99_ms": 5166.4
+    },
+    "chat": {
+      "n": 46,
+      "p50_ms": 20997.7,
+      "p99_ms": 64373.1
+    }
+  },
+  "max_instances": 3
+}
